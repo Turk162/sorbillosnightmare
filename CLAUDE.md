@@ -1,0 +1,69 @@
+# Sorbillo's Nightmare — gioco per svelare il regalo a Mattia
+
+Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
+**solo impianto**, il gioco è ancora da costruire.
+
+## Il gioco (come l'ha chiesto Guido)
+
+- Protagonista: un pizzaiolo con la base della pizza in mano, si muove solo a
+  destra e sinistra.
+- Il gioco chiede una pizza (es. margherita). Dall'alto cadono ingredienti
+  (mozzarella, basilico, ciliegie, pomodoro, pesce…): vanno presi **solo quelli
+  giusti**.
+- Se prende un ingrediente sbagliato **perde**: compare un'immagine (fornita da
+  Guido) e la scritta **"Si proprio nu Sorbillo"**.
+- Le **prime due partite sono impossibili da vincere**, la terza è un po' più
+  semplice.
+- Alla vittoria si svela il regalo.
+- **Prova**: marinara, margherita, capricciosa. **Produzione**: più pizze.
+
+## Da decidere a inizio costruzione (una domanda alla volta)
+
+1. Immagine del game over: non ancora fornita.
+2. Cosa si svela alla vittoria (immagine e/o testo del regalo).
+3. Come rendere "impossibili" le prime due partite, e se il conteggio delle
+   partite sopravvive al ricaricamento della pagina (`localStorage`).
+4. Cosa succede se un ingrediente giusto cade senza essere preso.
+
+## Stack (ripreso da `/mnt/dev/regalo_rino`, gioco MotoGP per Rino)
+
+- Sito statico: `index.html` + `style.css` + `game.js`. Niente dipendenze, niente
+  build.
+- `<canvas>` a tutto schermo con `devicePixelRatio` limitato a 2; overlay HTML per
+  start, game over e vittoria.
+- Pensato per telefono in verticale; in orizzontale avviso "ruota il telefono".
+- Input con Pointer Events (touch e mouse insieme) + frecce da tastiera per i test
+  da desktop.
+- Sprite disegnati una volta su canvas fuori schermo (`nuovoSprite`).
+- Immagini caricate da file: disegnarle nel loop quando sono pronte
+  (`img.complete`), non in un callback `onload` che dipende dal timing.
+- Frammenti di codice riusabili, copiati testualmente:
+  `riferimenti/da_regalo_rino.js`. Non fa parte del sito: integrare in `game.js`
+  e poi cancellarlo.
+
+## Lezioni da regalo_rino
+
+- **GitHub Pages servito dal branch, niente workflow Actions**: con entrambi i
+  deploy attivi si sovrascrivevano.
+- **`.nojekyll` obbligatorio** (già presente): Jekyll scartava dei PNG.
+- **Audio su iPhone col tasto silenzioso inserito**: il solo Web Audio viene
+  zittito. Al tocco del bottone di partenza: `navigator.audioSession.type =
+  'playback'` (Safari 17+), un `<audio>` di silenzio in loop a volume 0.01 (non
+  `muted`), `resume()` esplicito dell'`AudioContext`. Codice in
+  `sbloccaAudioIOS()` / `avviaAudio()` nel file di riferimento. Tenere anche
+  l'avviso "se non senti nulla, togli il silenzioso".
+- `touchmove` con `preventDefault` (`passive: false`) per non far scorrere la
+  pagina mentre si gioca.
+
+## Pubblicazione
+
+- Repo GitHub: `Turk162/sorbillosnightmare` (da creare, con conferma di Guido).
+- Pages dal branch `main`, cartella radice. URL previsto:
+  `https://turk162.github.io/sorbillosnightmare/`.
+- Cartella locale: `/mnt/dev/regalo_mattia`.
+
+## Verifica
+
+Playwright con viewport da telefono: la pagina rende, si arriva sia al game over
+sia alla vittoria, console senza errori. L'audio su iPhone non si verifica da qui:
+va provato da Guido sul telefono.
