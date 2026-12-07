@@ -19,7 +19,10 @@ Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
 
 ## Da decidere a inizio costruzione (una domanda alla volta)
 
-1. Immagine del game over: non ancora fornita.
+1. Immagine del game over: fornita il 07/12/2026, in `img/sorbillo_gameover.png`
+   (1417×1110, 2,5 MB). È una caricatura del pizzaiolo con la pizza con l'ananas,
+   su fondo verde pieno, da chroma key. Da decidere se togliere il verde (PNG
+   trasparente) e se ridurre il peso per il telefono.
 2. Cosa si svela alla vittoria (immagine e/o testo del regalo).
 3. Come rendere "impossibili" le prime due partite, e se il conteggio delle
    partite sopravvive al ricaricamento della pagina (`localStorage`).
