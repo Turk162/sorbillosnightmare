@@ -85,6 +85,11 @@ solo quando lo convince.
   ```
   Prova rapida senza root: `python3 -m http.server 8019` (muore con la
   sessione e serve anche `privato/`: solo per pochi minuti).
+- Vhost attivo dal 07/12/2026. **Le sessioni di Claude creano file con umask
+  0077** (leggibili solo da guido) e nginx risponde 404/403: dopo aver creato
+  file o cartelle, `chmod 664` sui file e `775` sulle cartelle (non su
+  `privato/`, che resta 700). Verifica: `curl -s -o /dev/null -w '%{http_code}'
+  http://127.0.0.1:8019/<file>` deve dare 200.
 - L'indirizzo tailnet **non va scritto in file versionati** (lezione da
   gioco_barbara, dove è stato tolto prima del push).
 - Niente cache aggressiva: dopo ogni modifica Guido ricarica dal telefono.
