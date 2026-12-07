@@ -70,7 +70,26 @@ decisi: si parte dalla prova con marinara, margherita, capricciosa.
 - `touchmove` con `preventDefault` (`passive: false`) per non far scorrere la
   pagina mentre si gioca.
 
-## Pubblicazione
+## Fase locale (prima di andare online)
+
+Guido vuole prima giocarci in locale dal telefono via Tailscale; si va online
+solo quando lo convince.
+
+- Vhost nginx di sviluppo: porta **8019**, file `regalo-mattia.conf` (non
+  versionato, specifico della macchina; nega `privato/` e `riferimenti/`).
+  Installazione, da far eseguire a Guido (servono i permessi di root):
+  ```
+  sudo cp regalo-mattia.conf /etc/nginx/sites-available/
+  sudo ln -sf /etc/nginx/sites-available/regalo-mattia.conf /etc/nginx/sites-enabled/
+  sudo nginx -t && sudo systemctl reload nginx
+  ```
+  Prova rapida senza root: `python3 -m http.server 8019` (muore con la
+  sessione e serve anche `privato/`: solo per pochi minuti).
+- L'indirizzo tailnet **non va scritto in file versionati** (lezione da
+  gioco_barbara, dove è stato tolto prima del push).
+- Niente cache aggressiva: dopo ogni modifica Guido ricarica dal telefono.
+
+## Pubblicazione (solo quando Guido dice di andare online)
 
 - Repo GitHub: `Turk162/sorbillosnightmare` (da creare, con conferma di Guido).
 - Pages dal branch `main`, cartella radice. URL previsto:
