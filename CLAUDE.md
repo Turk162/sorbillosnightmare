@@ -27,10 +27,11 @@ Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
    (menu degustazione "Scoperta" per 2 persone, scade il 07/06/2027). L'originale
    è in `privato/giftcard_originale.png`, **fuori da git** perché contiene il
    codice del voucher: chi ha il codice può prenotare. Con Pages il sito è
-   pubblico e il codice si leggerebbe anche dal sorgente, senza vincere. Da
-   decidere con Guido se pubblicare la card col codice coperto (e il codice
-   gli arriva a parte) o accettare il rischio. Il codice non va mai scritto in
-   file versionati.
+   pubblico e il codice si leggerebbe anche dal sorgente, senza vincere.
+   **Deciso (Guido, 07/12/2026): sul sito va la card col codice coperto**; il
+   codice Guido lo manda a Mattia a parte. In costruzione: ricavare una copia
+   con il riquadro del codice coperto e versionare solo quella. Il codice non va
+   mai scritto in file versionati.
 3. Come rendere "impossibili" le prime due partite, e se il conteggio delle
    partite sopravvive al ricaricamento della pagina (`localStorage`).
 4. Cosa succede se un ingrediente giusto cade senza essere preso.
