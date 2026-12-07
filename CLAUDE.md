@@ -18,6 +18,16 @@ decisi: si parte dalla prova con marinara, margherita, capricciosa.
 - Le **prime due partite sono impossibili da vincere**: la velocità di caduta
   aumenta esponenzialmente finché il giocatore non si lascia sfuggire un
   ingrediente (deciso da Guido, 07/12/2026). La terza è un po' più semplice.
+- Una partita è una sequenza di ordinazioni (pizze in ordine ciclico). Prima di ogni
+  ordine compare l'ordine al centro; solo al primo c'è il conto 3-2-1. Un ordine è
+  completo quando sono presi tutti i suoi ingredienti. **Si vince dopo 5 ordinazioni
+  completate** (Guido, 07/12/2026); nelle prime due partite la vittoria è disattivata.
+- **Aiuto**: dopo 3 partite perse di fila (contatore `sorbillo_perse` in
+  `localStorage`, azzerato alla vittoria) la partita successiva è facile: solo
+  marinara e margherita, velocità costante, pochi ingredienti sbagliati (15%). Resta
+  facile finché non vince (Guido, 07/12/2026).
+- Gli ingredienti sono scritti senza articolo; l'articolo ("il pesce", "le olive")
+  compare solo nel messaggio di game over (Guido, 07/12/2026).
 - Alla vittoria si svela il regalo.
 - **Prova**: marinara, margherita, capricciosa. **Produzione**: più pizze.
 
@@ -33,12 +43,19 @@ decisi: si parte dalla prova con marinara, margherita, capricciosa.
    codice del voucher: chi ha il codice può prenotare. Con Pages il sito è
    pubblico e il codice si leggerebbe anche dal sorgente, senza vincere.
    **Deciso (Guido, 07/12/2026): sul sito va la card col codice coperto**; il
-   codice Guido lo manda a Mattia a parte. In costruzione: ricavare una copia
-   con il riquadro del codice coperto e versionare solo quella. Il codice non va
+   codice Guido lo manda a Mattia a parte. Fatto: `img/giftcard.png` è la copia
+   con il riquadro del codice coperto (verificata a vista); versionare solo quella. Il codice non va
    mai scritto in file versionati.
 3. Il conteggio delle partite **sopravvive al ricaricamento** della pagina:
    salvarlo in `localStorage` (deciso da Guido, 07/12/2026). Chi ricarica non
    torna alla prima partita impossibile.
+
+4. Musica di sottofondo: `audio/musica.mp3` (Aurelio Fierro, "'A pizza", ricavata
+   da un file di Guido, mono 96 kbps). **Deciso (Guido, 07/12/2026): niente
+   problemi di diritti, il sito serve one shot per consegnare il regalo l'8/12/2026
+   e poi viene chiuso** (repo/Pages da disattivare dopo la consegna).
+5. Grafica pixel-art 16 bit disegnata nel codice (`sprites.js`), nessuna immagine
+   esterna oltre al game over e alla gift card.
 
 ## Stack (ripreso da `/mnt/dev/regalo_rino`, gioco MotoGP per Rino)
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sorbillo's Nightmare</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="inizio" class="overlay">
+  <h1>Sorbillo's<br>Nightmare</h1>
+  <p>Muovi il pizzaiolo e prendi <b>solo gli ingredienti giusti</b>.</p>
+  <button id="btnInizia">Gioca</button>
+  <p class="nota">Se non senti nulla, togli il silenzioso dal telefono.</p>
+</div>
+
+<div id="fine" class="overlay nascosto">
+  <img src="img/sorbillo_gameover.png" alt="">
+  <h2>Si proprio nu Sorbillo</h2>
+  <p id="motivo"></p>
+  <button id="btnRiprova">Riprova</button>
+</div>
+
+<div id="vittoria" class="overlay nascosto">
+  <h2>Hai vinto!</h2>
+  <p>Ecco il tuo regalo, Matty.</p>
+  <img id="regalo" src="img/giftcard.png" alt="" onerror="this.style.display='none'">
+  <a id="scarica" class="btn" href="img/giftcard.png" download="gift-card-pepe-in-grani.png">Scarica il voucher</a>
+</div>
+
+<div id="ruota" class="overlay nascosto"><p>Ruota il telefono in verticale</p></div>
+
+<script src="sprites.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
