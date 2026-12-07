@@ -12,17 +12,20 @@ Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
   giusti**.
 - Se prende un ingrediente sbagliato **perde**: compare un'immagine (fornita da
   Guido) e la scritta **"Si proprio nu Sorbillo"**.
-- Le **prime due partite sono impossibili da vincere**, la terza è un po' più
-  semplice.
+- Se un ingrediente giusto **cade a terra** senza essere preso, **perde**
+  (deciso da Guido, 07/12/2026).
+- Le **prime due partite sono impossibili da vincere**: la velocità di caduta
+  aumenta esponenzialmente finché il giocatore non si lascia sfuggire un
+  ingrediente (deciso da Guido, 07/12/2026). La terza è un po' più semplice.
 - Alla vittoria si svela il regalo.
 - **Prova**: marinara, margherita, capricciosa. **Produzione**: più pizze.
 
-## Da decidere a inizio costruzione (una domanda alla volta)
+## Materiali e decisioni
 
-1. Immagine del game over: fornita il 07/12/2026, in `img/sorbillo_gameover.png`
-   (1417×1110, 2,5 MB). È una caricatura del pizzaiolo con la pizza con l'ananas,
-   su fondo verde pieno, da chroma key. Da decidere se togliere il verde (PNG
-   trasparente) e se ridurre il peso per il telefono.
+1. Immagine del game over: `img/sorbillo_gameover.png`, caricatura del pizzaiolo
+   con la pizza con l'ananas. Guido l'ha fornita il 07/12/2026 su fondo verde
+   messo apposta per il ritaglio: verde già tolto (PNG trasparente), ridotta a
+   900×714, 850 KB. L'originale col verde è nel commit 6141f1b.
 2. Cosa si svela alla vittoria: una gift card del ristorante Pepe in Grani
    (menu degustazione "Scoperta" per 2 persone, scade il 07/06/2027). L'originale
    è in `privato/giftcard_originale.png`, **fuori da git** perché contiene il
@@ -32,9 +35,8 @@ Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
    codice Guido lo manda a Mattia a parte. In costruzione: ricavare una copia
    con il riquadro del codice coperto e versionare solo quella. Il codice non va
    mai scritto in file versionati.
-3. Come rendere "impossibili" le prime due partite, e se il conteggio delle
-   partite sopravvive al ricaricamento della pagina (`localStorage`).
-4. Cosa succede se un ingrediente giusto cade senza essere preso.
+3. Ancora aperto: se il conteggio delle partite sopravvive al ricaricamento
+   della pagina (`localStorage`).
 
 ## Stack (ripreso da `/mnt/dev/regalo_rino`, gioco MotoGP per Rino)
 
