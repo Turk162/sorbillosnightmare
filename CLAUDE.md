@@ -1,7 +1,8 @@
 # Sorbillo's Nightmare — gioco per svelare il regalo a Mattia (Matty)
 
 Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
-**solo impianto**, il gioco è ancora da costruire.
+**solo impianto**, il gioco è ancora da costruire. Regole e materiali sono
+decisi: si parte dalla prova con marinara, margherita, capricciosa.
 
 ## Il gioco (come l'ha chiesto Guido)
 
@@ -35,8 +36,9 @@ Minigioco web per svelare un regalo a un amico di Guido. Stato al 07/12/2026:
    codice Guido lo manda a Mattia a parte. In costruzione: ricavare una copia
    con il riquadro del codice coperto e versionare solo quella. Il codice non va
    mai scritto in file versionati.
-3. Ancora aperto: se il conteggio delle partite sopravvive al ricaricamento
-   della pagina (`localStorage`).
+3. Il conteggio delle partite **sopravvive al ricaricamento** della pagina:
+   salvarlo in `localStorage` (deciso da Guido, 07/12/2026). Chi ricarica non
+   torna alla prima partita impossibile.
 
 ## Stack (ripreso da `/mnt/dev/regalo_rino`, gioco MotoGP per Rino)
 
