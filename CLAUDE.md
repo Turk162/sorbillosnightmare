@@ -44,8 +44,10 @@ decisi: si parte dalla prova con marinara, margherita, capricciosa.
    pubblico e il codice si leggerebbe anche dal sorgente, senza vincere.
    **Deciso (Guido, 07/12/2026): sul sito va la card col codice coperto**; il
    codice Guido lo manda a Mattia a parte. Fatto: `img/giftcard.png` è la copia
-   con il riquadro del codice coperto (verificata a vista); versionare solo quella. Il codice non va
-   mai scritto in file versionati.
+   con il riquadro del codice coperto (verificata a vista); versionare solo quella. L'8/12/2026, alla consegna, l'originale è
+   stato online per pochi minuti su richiesta di Guido, poi tolto e cancellato
+   dalla cronologia con un force push. Alla chiusura cancellare il repo, non solo
+   renderlo privato.
 3. Il conteggio delle partite **sopravvive al ricaricamento** della pagina:
    salvarlo in `localStorage` (deciso da Guido, 07/12/2026). Chi ricarica non
    torna alla prima partita impossibile.
